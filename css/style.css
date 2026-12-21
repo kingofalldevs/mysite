@@ -35,19 +35,6 @@ html {
 }
 
 /*
- * A better looking default horizontal rule
- */
-
-hr {
-  display: block;
-  height: 1px;
-  border: 0;
-  border-top: 1px solid #ccc;
-  margin: 1em 0;
-  padding: 0;
-}
-
-/*
  * Remove the gap between audio, canvas, iframes,
  * images, videos and the bottom of their containers:
  * https://github.com/h5bp/html5-boilerplate/issues/440
@@ -62,24 +49,6 @@ video {
   vertical-align: middle;
 }
 
-/*
- * Remove default fieldset styles.
- */
-
-fieldset {
-  border: 0;
-  margin: 0;
-  padding: 0;
-}
-
-/*
- * Allow only vertical resizing of textareas.
- */
-
-textarea {
-  resize: vertical;
-}
-
 /* ==========================================================================
    Author's custom styles
    ========================================================================== */
@@ -88,8 +57,8 @@ textarea {
   --bg: bisque;
   --fg: #1a1a1a;
   --muted: #666;
-  --accent: #1a1a1a;
   --max-width: 720px;
+  --sidebar-width: 200px;
 }
 
 *,
@@ -98,42 +67,92 @@ textarea {
   box-sizing: border-box;
 }
 
+.scroll-viewport {
+  margin-left: var(--sidebar-width);
+}
+
+.sun {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 192px;
+  height: 192px;
+  color: rgba(232, 163, 61, 0.33);
+  z-index: 101;
+  pointer-events: none;
+}
+
+.sun svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.site-footer {
+  position: relative;
+  margin-left: var(--sidebar-width);
+  height: 20vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.footer-trees {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 100%;
+  pointer-events: none;
+  color: #7a8b6f;
+}
+
+.footer-trees svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 body {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 6rem 1.5rem 4rem;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   line-height: 1.6;
   color: var(--fg);
   background: var(--bg);
 }
 
+.scroll-content {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
 .site-header {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
+  width: var(--sidebar-width);
+  height: 100vh;
+  overflow-y: auto;
   z-index: 100;
   background: var(--bg);
-  border-bottom: 1px solid #e5e5e5;
 }
 
 .site-nav ul {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem 1.1rem;
-  margin: 0 auto;
-  padding: 1.25rem 2rem;
-  max-width: 1100px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 2rem 1.5rem;
   list-style: none;
 }
 
 .site-nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+  display: inline-block;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: 1.1rem;
   font-style: normal;
@@ -144,19 +163,12 @@ body {
   transition: color 0.15s ease;
 }
 
-.site-nav svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 .site-nav a:hover,
 .site-nav a:focus {
+  color: var(--fg);
+}
+
+.site-nav a[aria-current="page"] {
   color: var(--fg);
 }
 
@@ -164,76 +176,16 @@ main {
   text-align: center;
 }
 
-.site-name {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: 3rem;
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  margin-bottom: 3rem;
-}
-
-.orbiter-core {
-  width: 150px;
-  height: 150px;
-  margin: 0 auto 2rem;
-  border: 1px solid var(--fg);
-  border-radius: 50%;
-  overflow: hidden;
-}
-
-.orbiter-core img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.orbiter-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 3rem;
-}
-
-.orbiter-dot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  overflow: hidden;
-  background: transparent;
-}
-
-.orbiter-dot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.orbiter-dot--spring {
-  width: 220px;
-  height: 60px;
-  border-radius: 0;
-}
-
-.orbiter-dot--spring img {
-  border-radius: 0;
-}
-
 .about-text {
   width: 100%;
   max-width: 720px;
-  margin: 0 auto 3rem;
+  margin: 2.5rem auto 0;
   padding: 2rem 2.5rem;
   text-align: center;
   color: var(--fg);
   line-height: 1.7;
+  border-radius: 8px;
+  background: #fdf6ec;
 }
 
 .about-text p {
@@ -244,42 +196,165 @@ main {
   margin-bottom: 0;
 }
 
-.contact-email {
+.signature {
+  font-family: "Great Vibes", cursive;
+  font-size: 5rem;
   color: var(--fg);
-  font-weight: 600;
-  text-decoration: none;
-  border-bottom: 1px solid var(--muted);
+  opacity: 0.4;
+  margin: 0;
 }
 
-.contact-email:hover,
-.contact-email:focus {
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-links a {
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus {
+  color: var(--fg);
   border-bottom-color: var(--fg);
 }
 
-main section {
-  margin-bottom: 3rem;
+.github-chart {
+  margin: 2.5rem 0 0;
+  padding: 1rem;
+  border-radius: 8px;
+  background: #fdf6ec;
 }
 
-h1,
-h2 {
+.github-chart img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.writings {
+  text-align: left;
+}
+
+.page-title {
+  font-size: 2.5rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  line-height: 1.2;
+  margin: 0 0 2.5rem;
 }
 
-h1 {
-  font-size: 2rem;
-  margin: 0 0 0.75rem;
+.entry {
+  margin-bottom: 2.5rem;
 }
 
-h2 {
-  font-size: 1.5rem;
-  margin: 0 0 0.75rem;
+.entry:last-child {
+  margin-bottom: 0;
 }
 
-main p {
+.entry h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.25rem;
+}
+
+.entry-meta {
   color: var(--muted);
-  margin: 0;
+  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 160px;
+  }
+
+  .scroll-content {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  .about-text {
+    padding: 1.5rem 1rem;
+  }
+
+  .signature {
+    font-size: 4rem;
+  }
+
+  .sun {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --sidebar-width: 0px;
+  }
+
+  .site-header {
+    width: 100%;
+    height: auto;
+    overflow-y: visible;
+  }
+
+  .site-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem 0.9rem;
+    padding: 0.85rem 1rem;
+  }
+
+  .site-nav a {
+    font-size: 1rem;
+  }
+
+  .scroll-viewport {
+    padding-top: 4.5rem;
+  }
+
+  .site-footer {
+    height: 16vh;
+  }
+
+  .scroll-content {
+    padding: 2rem 1rem 2.5rem;
+  }
+
+  .about-text {
+    padding: 1.25rem 0.85rem;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  .signature {
+    font-size: 3.25rem;
+  }
+
+  .sun {
+    top: 5.5rem;
+    right: 0.75rem;
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-content {
+    transform: none !important;
+    will-change: auto;
+  }
 }
 
 /* ==========================================================================
